@@ -1,0 +1,30 @@
+name: Validate store
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate add-on manifests
+        run: |
+          set -e
+          for cfg in */config.yaml; do
+            echo "Checking $cfg"
+            python3 - "$cfg" <<'PY'
+          import sys, yaml
+          cfg = yaml.safe_load(open(sys.argv[1]))
+          for key in ("name", "slug", "version", "arch", "image"):
+              assert key in cfg, f"{sys.argv[1]} missing {key}"
+          assert set(cfg["arch"]) <= {"aarch64", "amd64"}, "unexpected arch"
+          assert "{arch}" in cfg["image"], f"{sys.argv[1]} image must template {{arch}}"
+          # Guard against store<->source option drift for the API add-on.
+          if cfg["slug"] == "nexx-api":
+              opts, schema = cfg.get("options", {}), cfg.get("schema", {})
+              assert "firebase_service_account" in opts and "firebase_service_account" in schema, \
+                  "nexx_api manifest missing firebase_service_account option/schema"
+          print("ok", cfg["slug"], cfg["version"])
+          PY
+          done

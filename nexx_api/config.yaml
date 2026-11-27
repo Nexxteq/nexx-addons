@@ -1,0 +1,59 @@
+name: "Nexx API"
+description: "Backend API for the Nexx mobile app"
+version: "2.6.0"
+slug: "nexx-api"
+init: false
+image: "ghcr.io/nexxteq/api-{arch}"
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+homeassistant: "2024.10.0"
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: "API port"
+map:
+  - addon_config:rw
+  - share:rw
+options:
+  log_level: info
+  entity_whitelist: []
+  name: ""
+  address: ""
+  version: ""
+  energy_production_entity: ""
+  energy_consumption_entity: ""
+  energy_grid_power_entity: ""
+  energy_battery_power_entity: ""
+  energy_battery_soc_entity: ""
+  alarm_control_enabled: false
+  firebase_service_account: ""
+schema:
+  log_level: list(fatal|error|warn|info|debug|trace)
+  entity_whitelist:
+    - entityId: str
+      roomId: str?
+  name: str?
+  address: str?
+  version: str?
+  energy_production_entity: str?
+  energy_consumption_entity: str?
+  energy_grid_power_entity: str?
+  energy_battery_power_entity: str?
+  energy_battery_soc_entity: str?
+  alarm_control_enabled: bool?
+  firebase_service_account: password?
+environment:
+  DATABASE_PATH: /config/nexx.db
+  HA_URL: http://supervisor/core
+  SHOWROOM_DIR: /share/nexxteq/showroom
+  THEMES_DIR: /share/nexxteq/themes
+  ROOMS_DIR: /share/nexxteq/rooms
+  HOUSEPLAN_DIR: /share/nexxteq/houseplan
+homeassistant_api: true
+ingress: true
+ingress_port: 8099
+panel_title: "Nexx Houseplan"
+panel_icon: "mdi:floor-plan"
