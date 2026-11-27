@@ -1,0 +1,77 @@
+name: "Nexx Conversation"
+description: "AI-powered conversation agent with voice and memory"
+version: "2.8.0"
+slug: "nexx_conversation"
+init: false
+image: "ghcr.io/nexxteq/conversation-{arch}"
+homeassistant: "2024.10.0"
+arch:
+  - aarch64
+  - amd64
+homeassistant_api: true
+ports:
+  5001/tcp: 5001
+ports_description:
+  5001/tcp: "API endpoint"
+map:
+  - media:rw
+  - config:ro
+options:
+  OPENAI_API_KEY: ""
+  CHAT_MODEL: "gpt-4o-mini"
+  CHAT_MODEL_TEMPERATURE: 0.7
+  SUMMARIZATION_MODEL: "gpt-4o-mini"
+  LIVEKIT_URL: ""
+  LIVEKIT_API_KEY: ""
+  LIVEKIT_API_SECRET: ""
+  DEEPGRAM_API_KEY: ""
+  TTS_PROVIDER: "deepgram"
+  ELEVENLABS_API_KEY: ""
+  TTS_VOICE: "aura-2-thalia-en"
+  AWS_ACCESS_KEY_ID: ""
+  AWS_SECRET_ACCESS_KEY: ""
+  AWS_REGION: "us-east-1"
+  LANGSMITH_ENABLED: false
+  LANGSMITH_API_KEY: ""
+  LANGSMITH_PROJECT: "nexxy"
+  # The Nexx API add-on's Supervisor hostname when installed from THIS store is
+  # eba3886d-nexx-api (deterministic: sha1 of the lowercased store URL). If you
+  # run the API elsewhere, override this.
+  NEXX_API_URL: "http://eba3886d-nexx-api:3000"
+  NATIVE_INTENT_ENABLED: true
+  JEV_API_KEY: ""
+  VERIFIER_ENABLED: true
+  HA_VERSION_ENFORCE: true
+  SYSTEM_PROMPT: ""
+  SHOWROOM: false
+  SANDBOX_CAPTURE: false
+  MEMORY_ENABLED: true
+  MEMORY_DB_PATH: "/data/memories.db"
+schema:
+  OPENAI_API_KEY: str?
+  CHAT_MODEL: str
+  CHAT_MODEL_TEMPERATURE: float(0,2)
+  SUMMARIZATION_MODEL: str
+  LIVEKIT_URL: str?
+  LIVEKIT_API_KEY: str?
+  LIVEKIT_API_SECRET: str?
+  DEEPGRAM_API_KEY: str?
+  TTS_PROVIDER: list(deepgram|openai|elevenlabs|polly)?
+  ELEVENLABS_API_KEY: str?
+  TTS_VOICE: str?
+  AWS_ACCESS_KEY_ID: str?
+  AWS_SECRET_ACCESS_KEY: str?
+  AWS_REGION: str?
+  LANGSMITH_ENABLED: bool
+  LANGSMITH_API_KEY: str?
+  LANGSMITH_PROJECT: str?
+  NEXX_API_URL: str?
+  NATIVE_INTENT_ENABLED: bool
+  JEV_API_KEY: str?
+  VERIFIER_ENABLED: bool
+  HA_VERSION_ENFORCE: bool
+  SYSTEM_PROMPT: str?
+  SHOWROOM: bool
+  SANDBOX_CAPTURE: bool
+  MEMORY_ENABLED: bool
+  MEMORY_DB_PATH: str?

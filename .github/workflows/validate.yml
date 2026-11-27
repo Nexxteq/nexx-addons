@@ -20,11 +20,19 @@ jobs:
               assert key in cfg, f"{sys.argv[1]} missing {key}"
           assert set(cfg["arch"]) <= {"aarch64", "amd64"}, "unexpected arch"
           assert "{arch}" in cfg["image"], f"{sys.argv[1]} image must template {{arch}}"
-          # Guard against store<->source option drift for the API add-on.
+          opts, schema = cfg.get("options", {}), cfg.get("schema", {})
+          # Guard against store<->source option drift per add-on.
           if cfg["slug"] == "nexx-api":
-              opts, schema = cfg.get("options", {}), cfg.get("schema", {})
               assert "firebase_service_account" in opts and "firebase_service_account" in schema, \
                   "nexx_api manifest missing firebase_service_account option/schema"
+          if cfg["slug"] == "nexx_conversation":
+              assert "OPENAI_API_KEY" in opts and "OPENAI_API_KEY" in schema, \
+                  "nexx_conversation manifest missing OPENAI_API_KEY option/schema"
+          # SECURITY: no secret option may ship a non-empty default in the PUBLIC store.
+          SECRET_HINTS = ("API_KEY", "SECRET", "TOKEN", "SERVICE_ACCOUNT", "PASSWORD")
+          for k, v in opts.items():
+              if any(h in k.upper() for h in SECRET_HINTS):
+                  assert v in ("", None), f"{sys.argv[1]}: secret option {k} must default empty, got {v!r}"
           print("ok", cfg["slug"], cfg["version"])
           PY
           done
