@@ -1,6 +1,6 @@
 name: "Nexx API"
 description: "Backend API for the Nexx mobile app"
-version: "2.6.0"
+version: "2.6.1"
 slug: "nexx-api"
 init: false
 image: "ghcr.io/nexxteq/api-{arch}"
