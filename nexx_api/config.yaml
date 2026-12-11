@@ -10,10 +10,10 @@ arch:
 startup: application
 boot: auto
 homeassistant: "2024.10.0"
-ports:
-  3000/tcp: 3000
-ports_description:
-  3000/tcp: "API port"
+# No public port: the Nexx API is reached only in-network by the integration
+# proxy (Supervisor DNS eba3886d-nexx-api:3000 -> /api/nexx_api on HA Core).
+# The app never hits the API directly, so port 3000 is not exposed on the host.
+# (Ingress on 8099 below still serves the "Nexx Houseplan" admin panel.)
 map:
   - addon_config:rw
   - share:rw

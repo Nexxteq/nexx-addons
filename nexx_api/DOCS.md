@@ -4,6 +4,12 @@ Backend API for the Nexx mobile app (scenes, rooms, favourites, houseplan,
 energy). Install from this store; Home Assistant pulls a prebuilt image, so
 there is no on-device build.
 
+The app does **not** connect to this add-on directly. It reaches the API
+*through the Nexx Integration* at `<your-ha-url>/api/nexx_api/...`, so you only
+need to expose Home Assistant (any method — Nabu Casa, a reverse proxy, DuckDNS,
+or a LAN IP). This add-on exposes **no public port** and needs **no `-api`
+subdomain**.
+
 ## Configuration
 
 Set these in the add-on's **Configuration** tab:
