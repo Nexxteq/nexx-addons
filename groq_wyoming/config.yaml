@@ -1,0 +1,26 @@
+name: "Groq Speech-to-Text (Wyoming)"
+description: "Groq Whisper speech-to-text as a Wyoming server, e.g. behind Assist Speaker ID"
+version: "0.11.0-1"
+slug: "groq_wyoming"
+url: "https://github.com/roryeckel/wyoming_openai"
+init: false
+startup: services
+arch:
+  - aarch64
+  - amd64
+ports:
+  10300/tcp: null
+ports_description:
+  10300/tcp: "Wyoming (speech to text) - only inside the HA network by default"
+options:
+  groq_api_key: ""
+  model: "whisper-large-v3"
+  language: "en"
+  prompt: ""
+  log_level: "INFO"
+schema:
+  groq_api_key: password
+  model: list(whisper-large-v3|whisper-large-v3-turbo)
+  language: match(^[a-z]{2}$)
+  prompt: str?
+  log_level: list(DEBUG|INFO|WARNING|ERROR)
