@@ -29,7 +29,7 @@ options:
   energy_battery_power_entity: ""
   energy_battery_soc_entity: ""
   alarm_control_enabled: false
-  firebase_service_account: ""
+  relay_url: "https://push.nexxteq.com"
 schema:
   log_level: list(fatal|error|warn|info|debug|trace)
   entity_whitelist:
@@ -44,7 +44,7 @@ schema:
   energy_battery_power_entity: str?
   energy_battery_soc_entity: str?
   alarm_control_enabled: bool?
-  firebase_service_account: password?
+  relay_url: url?
 environment:
   DATABASE_PATH: /config/nexx.db
   HA_URL: http://supervisor/core
@@ -52,6 +52,7 @@ environment:
   THEMES_DIR: /share/nexxteq/themes
   ROOMS_DIR: /share/nexxteq/rooms
   HOUSEPLAN_DIR: /share/nexxteq/houseplan
+  RELAY_CREDENTIALS_PATH: /config/relay-credentials.json
 homeassistant_api: true
 ingress: true
 ingress_port: 8099
