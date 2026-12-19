@@ -1,6 +1,6 @@
 name: "Nexx Remote Access"
 description: "Let your installer's assistant reach this home, only after an admin allows it in the Nexx app (max 1 hour)"
-version: "0.1.0-dev.37.1"
+version: "0.1.0-dev.37.2"
 slug: "nexx_remote_access"
 image: "ghcr.io/nexxteq/remote-access-{arch}"
 init: false
