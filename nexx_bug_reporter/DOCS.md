@@ -7,7 +7,9 @@ asking you for logs.
 Every 5 minutes, the new lines of:
 - the logs of the **Nexx API** and **Nexx Conversation** add-ons;
 - the **Home Assistant log** (it holds the log of every integration; only error records of the Nexx
-  integration, or errors whose trace runs through the Nexx integration's code, are used).
+  integration, or errors whose trace runs through the Nexx integration's code, are used). This
+  includes failed calls the **Nexx app** reported to the integration (which call, its HTTP status, the
+  error type and the app version; never what was sent or said).
 
 Reading other add-ons' logs needs the Supervisor "manager" permission. The add-on uses it only to
 read those logs and the add-on list. Logs written before the add-on was installed are not sent.
