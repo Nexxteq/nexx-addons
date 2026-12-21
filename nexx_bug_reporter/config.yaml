@@ -1,6 +1,6 @@
 name: "Nexx Bug Reporter"
 description: "Sends cleaned-up error reports of the Nexx add-ons and integration to Nexxteq, so bugs get fixed (no personal data)"
-version: "0.1.0-beta.1"
+version: "0.2.0-dev.65.1"
 slug: "nexx_bug_reporter"
 image: "ghcr.io/nexxteq/bug-reporter-{arch}"
 init: false
