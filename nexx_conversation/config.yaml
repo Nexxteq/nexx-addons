@@ -1,6 +1,6 @@
 name: "Nexx Conversation"
 description: "AI-powered conversation agent with voice and memory"
-version: "2.9.0-dev.46.1"
+version: "2.9.0-beta.4"
 slug: "nexx_conversation"
 init: false
 image: "ghcr.io/nexxteq/conversation-{arch}"
@@ -9,8 +9,6 @@ arch:
   - aarch64
   - amd64
 homeassistant_api: true
-discovery:
-  - wyoming
 ports:
   5001/tcp: 5001
 ports_description:
@@ -30,7 +28,6 @@ options:
   TTS_PROVIDER: "deepgram"
   ELEVENLABS_API_KEY: ""
   TTS_VOICE: "aura-2-thalia-en"
-  STREAMING_STT: false
   AWS_ACCESS_KEY_ID: ""
   AWS_SECRET_ACCESS_KEY: ""
   AWS_REGION: "us-east-1"
@@ -62,7 +59,6 @@ schema:
   TTS_PROVIDER: list(deepgram|openai|elevenlabs|polly)?
   ELEVENLABS_API_KEY: str?
   TTS_VOICE: str?
-  STREAMING_STT: bool
   AWS_ACCESS_KEY_ID: str?
   AWS_SECRET_ACCESS_KEY: str?
   AWS_REGION: str?
