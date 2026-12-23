@@ -1,6 +1,6 @@
 name: "Nexx Conversation"
 description: "AI-powered conversation agent with voice and memory"
-version: "2.9.0-dev.50.1"
+version: "2.9.0-beta.4"
 slug: "nexx_conversation"
 init: false
 image: "ghcr.io/nexxteq/conversation-{arch}"
@@ -40,7 +40,6 @@ options:
   NEXX_API_URL: "http://eba3886d-nexx-api:3000"
   NATIVE_INTENT_ENABLED: true
   JEV_API_KEY: ""
-  RACE_ROUTER: false
   VERIFIER_ENABLED: true
   HA_VERSION_ENFORCE: true
   SYSTEM_PROMPT: ""
@@ -69,7 +68,6 @@ schema:
   NEXX_API_URL: str?
   NATIVE_INTENT_ENABLED: bool
   JEV_API_KEY: str?
-  RACE_ROUTER: bool?
   VERIFIER_ENABLED: bool
   HA_VERSION_ENFORCE: bool
   SYSTEM_PROMPT: str?
