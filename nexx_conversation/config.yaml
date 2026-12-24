@@ -9,6 +9,8 @@ arch:
   - aarch64
   - amd64
 homeassistant_api: true
+discovery:
+  - wyoming
 ports:
   5001/tcp: 5001
 ports_description:
@@ -28,6 +30,7 @@ options:
   TTS_PROVIDER: "deepgram"
   ELEVENLABS_API_KEY: ""
   TTS_VOICE: "aura-2-thalia-en"
+  STREAMING_STT: true
   AWS_ACCESS_KEY_ID: ""
   AWS_SECRET_ACCESS_KEY: ""
   AWS_REGION: "us-east-1"
@@ -40,6 +43,8 @@ options:
   NEXX_API_URL: "http://eba3886d-nexx-api:3000"
   NATIVE_INTENT_ENABLED: true
   JEV_API_KEY: ""
+  KEYWORD_GATE: "ai"
+  SKIP_SECOND_CALL: true
   VERIFIER_ENABLED: true
   HA_VERSION_ENFORCE: true
   SYSTEM_PROMPT: ""
@@ -59,6 +64,7 @@ schema:
   TTS_PROVIDER: list(deepgram|openai|elevenlabs|polly)?
   ELEVENLABS_API_KEY: str?
   TTS_VOICE: str?
+  STREAMING_STT: bool
   AWS_ACCESS_KEY_ID: str?
   AWS_SECRET_ACCESS_KEY: str?
   AWS_REGION: str?
@@ -68,6 +74,8 @@ schema:
   NEXX_API_URL: str?
   NATIVE_INTENT_ENABLED: bool
   JEV_API_KEY: str?
+  KEYWORD_GATE: list(off|ai|full)
+  SKIP_SECOND_CALL: bool?
   VERIFIER_ENABLED: bool
   HA_VERSION_ENFORCE: bool
   SYSTEM_PROMPT: str?
