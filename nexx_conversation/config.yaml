@@ -1,6 +1,6 @@
 name: "Nexx Conversation"
 description: "AI-powered conversation agent with voice and memory"
-version: "2.9.0-dev.74.1"
+version: "2.9.0-beta.5"
 slug: "nexx_conversation"
 init: false
 image: "ghcr.io/nexxteq/conversation-{arch}"
