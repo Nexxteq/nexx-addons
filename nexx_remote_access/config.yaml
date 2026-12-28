@@ -1,6 +1,6 @@
 name: "Nexx Remote Access"
 description: "Let your installer's assistant reach this home, only after an admin allows it in the Nexx app (max 1 hour)"
-version: "0.2.0-dev.86.1"
+version: "0.1.0-beta.1"
 image: "ghcr.io/nexxteq/remote-access-{arch}"
 slug: "nexx_remote_access"
 init: false
@@ -27,10 +27,6 @@ panel_admin: true
 # session the installer can still install, stop or configure add-ons and read discovery messages.
 homeassistant_api: true
 hassio_api: true
-# card #86: Supervisor tools (only during a session) need the manager role and the HA config dir.
-hassio_role: manager
-map:
-  - homeassistant_config:rw
 # Discovery service = the integration's domain (HA routes it to nexx_integration's config flow).
 discovery:
   - nexx_integration
